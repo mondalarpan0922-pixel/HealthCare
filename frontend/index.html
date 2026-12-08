@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Dashboard | Health Care</title>
+  <meta name="description" content="Discover nearby hospitals, doctors, ambulances, blood banks and healthcare facilities from one smart platform.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Animated Background -->
+<div class="bg-canvas" aria-hidden="true">
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+</div>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<!-- Toast -->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- ================================================================
+     VIEW: LANDING PAGE
+================================================================ -->
+<div id="view-home" class="view active">
+
+  <header class="navbar" role="banner">
+    <a class="logo" onclick="showView('home')" id="nav-home-logo">Health<span>Care</span></a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#services-section">Services</a>
+      <a href="#about-section">About</a>
+      <a href="#" class="btn-outline" onclick="showView('login'); return false;" id="nav-login-btn">Login</a>
+      <a href="#" class="btn-solid" onclick="showView('register'); return false;" id="nav-register-btn">Register</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Hero">
+      <div class="hero-content">
+        <div class="hero-badge">SMART HEALTHCARE PLATFORM</div>
+        <h1>Find the Right <span class="hl">Healthcare</span><br>Near You</h1>
+        <p class="hero-desc">Discover nearby hospitals, doctors, emergency services, beds, ambulances and healthcare facilities from one connected digital platform.</p>
+        <div class="hero-cta">
+          <button class="cta-primary" id="hero-get-started" onclick="showView('register')">🚀 Get Started Free</button>
+          <button class="cta-secondary" id="hero-location-btn" onclick="getLocation()">📍 Use My Current Location</button>
+        </div>
+        <p class="location-status" id="heroLocationStatus"></p>
+      </div>
+      <div class="hero-card" aria-label="Platform stats">
+        <div class="hero-card-icon">🏥</div>
+        <h3>Healthcare, Connected.</h3>
+        <p>Hospitals and patients connected through one intelligent digital platform in real time.</p>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="hero-stat-n">500+</div><div class="hero-stat-l">Hospitals</div></div>
+          <div class="hero-stat"><div class="hero-stat-n">2K+</div><div class="hero-stat-l">Doctors</div></div>
+          <div class="hero-stat"><div class="hero-stat-n">24/7</div><div class="hero-stat-l">Support</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-section lp-section-alt" id="services-section" aria-label="Services">
+      <div class="sec-head">
+        <span class="sec-label">OUR SERVICES</span>
+        <h2 class="sec-title">Everything You Need</h2>
+        <p class="sec-sub">Access critical healthcare information from one unified platform — fast, accurate, and always available.</p>
+      </div>
+      <div class="services-grid">
+        <article class="service-card"><div class="service-icon">🏥</div><h3>Nearby Hospitals</h3><p>Find hospitals around your current location with real-time availability and directions.</p></article>
+        <article class="service-card"><div class="service-icon">👨‍⚕️</div><h3>Doctors</h3><p>View doctors, specializations, consultation fees and availability schedules.</p></article>
+        <article class="service-card"><div class="service-icon">🚑</div><h3>Ambulance</h3><p>Find available ambulance services and emergency support instantly.</p></article>
+        <article class="service-card"><div class="service-icon">🛏️</div><h3>Bed Availability</h3><p>Check hospital bed and emergency facility availability in real time.</p></article>
+        <article class="service-card"><div class="service-icon">🩸</div><h3>Blood Bank</h3><p>Check whether hospitals provide blood bank facilities and stock status.</p></article>
+        <article class="service-card"><div class="service-icon">🧪</div><h3>Diagnostics</h3><p>Find X-Ray, MRI, pathology and other diagnostics facilities nearby.</p></article>
+      </div>
+    </section>
+
+    <section class="lp-section" id="about-section" aria-label="About">
+      <div class="about-grid">
+        <div class="about-text">
+          <span class="sec-label">ABOUT HEALTH CARE</span>
+          <h2 class="sec-title">One Platform for Better Healthcare Discovery</h2>
+          <p class="sec-sub">HealthCare connects patients with hospitals through a single intelligent platform. Hospital owners manage their information while patients discover the right care near them.</p>
+          <div class="about-features">
+            <div class="about-feat"><div class="feat-icon">⚡</div><div class="feat-text"><h4>Real-Time Data</h4><p>Live updates on bed availability, ambulance status, and doctor schedules.</p></div></div>
+            <div class="about-feat"><div class="feat-icon">🔒</div><div class="feat-text"><h4>Secure &amp; Private</h4><p>Your health data is encrypted and never shared without your consent.</p></div></div>
+            <div class="about-feat"><div class="feat-icon">📍</div><div class="feat-text"><h4>Location-Based</h4><p>Discover the closest healthcare options using your GPS location.</p></div></div>
+          </div>
+        </div>
+        <div class="about-visual">
+          <div class="vis-card"><h3>🏥 For Patients</h3><p>Search, discover, and connect with hospitals and doctors near you. Book appointments and find emergency services — all in one place.</p></div>
+          <div class="vis-card"><h3>🩺 For Hospital Owners</h3><p>Manage your hospital profile, doctors, bed counts, facilities and reach more patients through our smart platform.</p></div>
+          <div class="vis-card"><h3>🚀 Get Started Today</h3><p>Join hundreds of hospitals and thousands of patients already using HealthCare to make better healthcare decisions.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="logo">Health<span>Care</span></div>
+    <p>Smart Healthcare &amp; Hospital Discovery Platform</p>
+    <p>© 2026 HealthCare. All rights reserved.</p>
+  </footer>
+</div>
+
+<!-- ================================================================
+     VIEW: LOGIN
+================================================================ -->
+<div id="view-login" class="view">
+  <div class="auth-shell">
+    <header class="auth-nav" role="banner">
+      <a class="logo" onclick="showView('home')">Health<span>Care</span></a>
+      <span class="auth-nav-link" onclick="showView('register')">Don't have an account? <strong>Register</strong></span>
+    </header>
+    <div class="login-body">
+      <div class="login-card" role="main">
+        <div class="login-icon">🔐</div>
+        <div class="form-head">
+          <span class="sec-label">HEALTH CARE</span>
+          <h2>Welcome Back</h2>
+          <p>Login to access your healthcare dashboard</p>
+        </div>
+        <form id="loginForm" novalidate autocomplete="off">
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" placeholder="Enter your email" required autocomplete="username">
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <div class="input-wrap">
+              <input type="password" id="loginPassword" placeholder="Enter your password" required autocomplete="current-password">
+              <span class="input-eye" id="loginEye" onclick="toggleEye('loginPassword','loginEye')">👁</span>
+            </div>
+          </div>
+          <div class="login-opts">
+            <label><input type="checkbox" id="rememberMe"> Remember me</label>
+            <a href="#" id="forgotLink" onclick="handleForgot(event)">Forgot password?</a>
+          </div>
+          <div id="loginMsg" class="msg-box" role="alert"></div>
+          <button type="submit" class="btn-submit" id="loginBtn">
+            <span id="loginBtnText">Login</span>
+            <div class="spinner" id="loginSpinner"></div>
+          </button>
+        </form>
+        <div class="auth-foot">Don't have an account? <a onclick="showView('register')">Create Account</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     VIEW: REGISTER
+================================================================ -->
+<div id="view-register" class="view">
+  <div class="auth-shell">
+    <header class="auth-nav" role="banner">
+      <a class="logo" onclick="showView('home')">Health<span>Care</span></a>
+      <span class="auth-nav-link" onclick="showView('login')">Already have an account? <strong>Login</strong></span>
+    </header>
+    <div class="register-body">
+      <div class="register-container">
+        <section class="reg-info" aria-label="Registration info">
+          <span class="sec-label">SMART HEALTHCARE</span>
+          <h1>Join <span>Health</span>Care</h1>
+          <p>Create your account and connect with hospitals and healthcare services — free and instant.</p>
+          <div class="role-boxes">
+            <div class="role-box"><div class="role-box-icon">👤</div><div><h3>Patient</h3><p>Find nearby hospitals, doctors, and healthcare facilities instantly.</p></div></div>
+            <div class="role-box"><div class="role-box-icon">🏥</div><div><h3>Hospital Owner</h3><p>Manage your hospital, doctors, facilities and reach more patients.</p></div></div>
+          </div>
+        </section>
+        <section class="reg-card" aria-label="Registration form">
+          <div class="form-head left">
+            <span class="sec-label">CREATE ACCOUNT</span>
+            <h2>Register</h2>
+            <p>Fill in your details to get started</p>
+          </div>
+          <form id="registerForm" novalidate autocomplete="off">
+            <div class="form-group">
+              <label>Register As *</label>
+              <div class="role-select">
+                <label class="role-opt"><input type="radio" name="role" value="patient" id="rolePatient" checked><span>👤 Patient</span></label>
+                <label class="role-opt"><input type="radio" name="role" value="owner" id="roleOwner"><span>🏥 Hospital Owner</span></label>
+              </div>
+            </div>
+            <div class="form-sep">Personal Information</div>
+            <div class="form-grid">
+              <div class="form-group"><label for="fullName">Full Name *</label><input type="text" id="fullName" placeholder="Enter your full name" required></div>
+              <div class="form-group"><label for="phone">Phone Number *</label><input type="tel" id="phone" placeholder="10-digit mobile number" maxlength="10" required></div>
+              <div class="form-group"><label for="regEmail">Email *</label><input type="email" id="regEmail" placeholder="example@email.com" required autocomplete="username"></div>
+              <div class="form-group"><label for="dob">Date of Birth</label><input type="date" id="dob"></div>
+              <div class="form-group">
+                <label for="gender">Gender</label>
+                <select id="gender">
+                  <option value="">Select Gender</option>
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                  <option value="other">Other</option>
+                  <option value="prefer-not">Prefer not to say</option>
+                </select>
+              </div>
+              <div class="form-group"><label for="city">City</label><input type="text" id="city" placeholder="Your city"></div>
+            </div>
+            <div id="ownerBlock" class="owner-block">
+              <div class="form-sep">Hospital Information</div>
+              <div class="form-grid">
+                <div class="form-group full-width"><label for="hospitalName">Hospital Name *</label><input type="text" id="hospitalName" placeholder="Enter hospital name"></div>
+                <div class="form-group"><label for="hospitalRegNo">Registration No.</label><input type="text" id="hospitalRegNo" placeholder="Registration number"></div>
+                <div class="form-group"><label for="hospitalPhone">Hospital Contact</label><input type="tel" id="hospitalPhone" placeholder="Hospital phone number"></div>
+                <div class="form-group full-width"><label for="hospitalAddress">Hospital Address *</label><textarea id="hospitalAddress" placeholder="Complete hospital address" rows="3"></textarea></div>
+                <div class="form-group"><label for="state">State *</label><input type="text" id="state" placeholder="State"></div>
+                <div class="form-group"><label for="pincode">PIN Code *</label><input type="text" id="pincode" maxlength="6" placeholder="6-digit PIN code"></div>
+              </div>
+            </div>
+            <div class="form-sep">Account Security</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="regPassword">Password *</label>
+                <div class="input-wrap"><input type="password" id="regPassword" placeholder="Create password" required autocomplete="new-password"><span class="input-eye" id="regPwdEye" onclick="toggleEye('regPassword','regPwdEye')">👁</span></div>
+              </div>
+              <div class="form-group">
+                <label for="confirmPassword">Confirm Password *</label>
+                <div class="input-wrap"><input type="password" id="confirmPassword" placeholder="Confirm password" required autocomplete="new-password"><span class="input-eye" id="cfPwdEye" onclick="toggleEye('confirmPassword','cfPwdEye')">👁</span></div>
+              </div>
+            </div>
+            <div class="terms-row"><input type="checkbox" id="terms" required><span>I agree to the <a href="#">Terms &amp; Conditions</a> and <a href="#">Privacy Policy</a></span></div>
+            <div id="regMsg" class="msg-box" role="alert"></div>
+            <button type="submit" class="btn-submit" id="regBtn">
+              <span id="regBtnText">Create Account</span>
+              <div class="spinner" id="regSpinner"></div>
+            </button>
+            <div class="auth-foot">Already have an account? <a onclick="showView('login')">Login here</a></div>
+          </form>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     VIEW: PATIENT DASHBOARD
+================================================================ -->
+<div id="view-patient" class="view dash-view">
+  <aside class="sidebar" role="navigation" aria-label="Patient navigation">
+    <div class="sidebar-logo">Health<span>Care</span></div>
+    <div class="sidebar-role">PATIENT</div>
+    <nav class="sidebar-nav">
+      <a href="#" class="active" id="pat-nav-overview" onclick="patSection('overview',this)"><span class="nav-icon">🏠</span><span>Dashboard</span></a>
+      <a href="#" id="pat-nav-hospitals" onclick="patSection('hospitals',this)"><span class="nav-icon">🏥</span><span>Hospitals</span></a>
+      <a href="#" id="pat-nav-doctors" onclick="patSection('hospitals',this)"><span class="nav-icon">👨‍⚕️</span><span>Doctors</span></a>
+      <a href="#" id="pat-nav-emergency" onclick="patSection('emergency',this)"><span class="nav-icon">🚑</span><span>Emergency</span></a>
+      <a href="#" id="pat-nav-services" onclick="patSection('overview',this)"><span class="nav-icon">⚕️</span><span>Healthcare Services</span></a>
+      <a href="#" id="pat-nav-profile" onclick="patSection('profile',this)"><span class="nav-icon">👤</span><span>My Profile</span></a>
+    </nav>
+    <button class="sidebar-logout" id="patLogoutBtn">↪ Logout</button>
+  </aside>
+  <div class="dash-main">
+    <header class="dash-topbar" role="banner">
+      <div class="topbar-title">
+        <small>PATIENT DASHBOARD</small>
+        <h1>Hello, <span id="patientName">Patient</span> 👋</h1>
+      </div>
+      <div class="topbar-profile">
+        <div class="topbar-avatar">👤</div>
+        <div><strong id="patTopName">Patient</strong><small>Patient</small></div>
+      </div>
+    </header>
+    <div class="dash-content">
+
+      <!-- OVERVIEW SECTION -->
+      <div id="pat-sec-overview">
+        <div class="search-section">
+          <small>FIND HEALTHCARE</small>
+          <h2>Find Hospitals Near You</h2>
+          <p>Search hospitals and healthcare facilities based on your location.</p>
+          <div class="search-area">
+            <input type="text" id="hospitalSearch" placeholder="Search hospital, city or specialty...">
+            <select id="facilityFilter">
+              <option value="all">All Facilities</option>
+              <option value="emergency">Emergency</option>
+              <option value="ambulance">Ambulance</option>
+              <option value="bloodBank">Blood Bank</option>
+              <option value="pharmacy">Pharmacy</option>
+              <option value="xray">X-Ray</option>
+              <option value="laboratory">Laboratory</option>
+              <option value="ot">OT</option>
+              <option value="mri">MRI</option>
+            </select>
+            <select id="radiusFilter">
+              <option value="10">10 km radius</option>
+              <option value="25" selected>25 km radius</option>
+              <option value="50">50 km radius</option>
+              <option value="100">100 km radius</option>
+            </select>
+            <button class="loc-btn" id="patLocBtn" onclick="patGetLocation()">📍 Use My Current Location</button>
+          </div>
+          <p class="location-status-p" id="patLocationStatus"></p>
+          <div id="hospitalMap" style="height: 320px; border-radius: 14px; margin-top: 16px; margin-bottom: 24px; border: 1px solid var(--border); display: none; z-index: 1;"></div>
+        </div>
+        <div class="dash-section-head">
+          <div><small>QUICK ACCESS</small><h2>Healthcare Services</h2></div>
+        </div>
+        <div class="quick-grid" style="margin-bottom:24px;">
+          <div class="quick-card emergency" onclick="patSection('emergency', document.getElementById('pat-nav-emergency'))"><div class="quick-icon">🚑</div><h3>Emergency</h3><p>Find emergency &amp; ambulance</p></div>
+          <div class="quick-card" onclick="patSection('hospitals', document.getElementById('pat-nav-hospitals'))"><div class="quick-icon">👨‍⚕️</div><h3>Doctors</h3><p>Search specializations</p></div>
+          <div class="quick-card" onclick="patSection('hospitals', document.getElementById('pat-nav-hospitals'))"><div class="quick-icon">🛏️</div><h3>Available Beds</h3><p>View bed availability</p></div>
+          <div class="quick-card" onclick="patSection('hospitals', document.getElementById('pat-nav-hospitals'))"><div class="quick-icon">🩸</div><h3>Blood Bank</h3><p>Find blood bank facilities</p></div>
+          <div class="quick-card" onclick="patSection('hospitals', document.getElementById('pat-nav-hospitals'))"><div class="quick-icon">💊</div><h3>Pharmacy</h3><p>Hospitals with pharmacy</p></div>
+          <div class="quick-card" onclick="patSection('hospitals', document.getElementById('pat-nav-hospitals'))"><div class="quick-icon">🩻</div><h3>X-Ray &amp; Diagnostics</h3><p>Diagnostic facilities</p></div>
+        </div>
+        <div class="dash-section-head">
+          <div><small>NEARBY</small><h2>Nearby Hospitals</h2></div>
+          <div style="display:flex;align-items:center;gap:14px;">
+            <span class="hospital-count" id="hospitalCount">3 Hospitals</span>
+            <a href="#" class="view-all-link" onclick="patSection('hospitals', document.getElementById('pat-nav-hospitals')); return false;">View All</a>
+          </div>
+        </div>
+        <div class="hospital-grid" id="hospitalGrid"></div>
+        <div id="noHospital" class="empty-state" style="display:none;">
+          <div class="empty-state-icon">🏥</div>
+          <h3>No hospitals found</h3>
+          <p>Try different search terms or remove filters.</p>
+        </div>
+      </div>
+
+      <!-- APPOINTMENTS SECTION -->
+      <div id="pat-sec-appointments" style="display:none;">
+        <div class="dash-section-head">
+          <div><small>MY APPOINTMENTS</small><h2>Booked Appointments</h2></div>
+        </div>
+        <div class="appt-list" id="appointmentList"></div>
+        <div id="noAppt" class="empty-state" style="display:none;">
+          <div class="empty-state-icon">📅</div>
+          <h3>No appointments yet</h3>
+          <p>Book an appointment from a hospital to get started.</p>
+          <button class="add-btn" onclick="patSection('hospitals', document.getElementById('pat-nav-hospitals'))">Browse Hospitals</button>
+        </div>
+      </div>
+
+      <!-- EMERGENCY SECTION -->
+      <div id="pat-sec-emergency" style="display:none;">
+        <div class="emergency-banner">
+          <small>EMERGENCY CARE</small>
+          <h2>Need Emergency Help?</h2>
+          <p>Quickly find nearby emergency hospitals and ambulance services.</p>
+          <div class="emergency-actions">
+            <button class="emg-btn emg-btn-primary" onclick="showToast('🚑 Finding nearest ambulance...', 'success')">🚑 Find Ambulance</button>
+            <button class="emg-btn emg-btn-secondary" onclick="patSection('hospitals', document.getElementById('pat-nav-hospitals'))">🏥 Emergency Hospitals</button>
+          </div>
+        </div>
+        <div class="dash-section-head"><div><small>EMERGENCY</small><h2>Emergency Hospitals</h2></div></div>
+        <div class="hospital-grid" id="emergencyHospitalGrid"></div>
+      </div>
+
+      <!-- PROFILE SECTION -->
+      <div id="pat-sec-profile" style="display:none;">
+        <div class="data-card">
+          <div class="dash-section-head" style="margin-bottom:0;"><div><small>MY PROFILE</small><h2>Account Details</h2></div></div>
+        </div>
+        <div class="data-card" id="patProfileDetails"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Hospital Detail Modal (Patient) -->
+<div id="hospitalModal" class="modal">
+  <div class="modal-card" style="max-width:560px;">
+    <button class="modal-close" id="closeHospitalModal">×</button>
+    <div id="hospitalDetails"></div>
+  </div>
+</div>
+
+<!-- Appointment Modal -->
+<div id="appointmentModal" class="modal">
+  <div class="modal-card">
+    <button class="modal-close" id="closeAppointmentModal">×</button>
+    <span class="modal-chip">BOOK APPOINTMENT</span>
+    <h2>Schedule Appointment</h2>
+    <div class="appt-doctor">
+      <h3 id="apptDoctorName">Doctor Name</h3>
+      <p id="apptDoctorInfo">Speciality • Hospital</p>
+      <p class="appt-fee" id="apptFee"></p>
+    </div>
+    <div class="form-group"><label for="apptDate">Appointment Date *</label><input type="date" id="apptDate"></div>
+    <div class="form-group"><label for="apptTime">Preferred Time *</label><input type="time" id="apptTime"></div>
+    <div class="form-group"><label for="patProblem">Describe Your Problem *</label><textarea id="patProblem" placeholder="Briefly describe your symptoms or reason for visit..." rows="4"></textarea></div>
+    <div id="apptMsg" class="msg-box" role="alert"></div>
+    <button class="modal-save-btn" id="confirmApptBtn">Confirm Appointment</button>
+  </div>
+</div>
+
+
+<!-- ================================================================
+     VIEW: OWNER DASHBOARD
+================================================================ -->
+<div id="view-owner" class="view dash-view">
+  <aside class="sidebar" role="navigation" aria-label="Owner navigation">
+    <div class="sidebar-logo">Health<span>Care</span></div>
+    <div class="sidebar-role">HOSPITAL OWNER</div>
+    <nav class="sidebar-nav">
+      <a href="#" class="active" id="own-nav-dashboard" onclick="ownSection('dashboard',this)"><span class="nav-icon">📊</span><span>Dashboard</span></a>
+      <a href="#" id="own-nav-doctors" onclick="ownSection('doctors',this)"><span class="nav-icon">👨‍⚕️</span><span>Doctors</span></a>
+      <a href="#" id="own-nav-beds" onclick="ownSection('beds',this)"><span class="nav-icon">🛏️</span><span>Beds</span></a>
+      <a href="#" id="own-nav-ambulance" onclick="ownSection('ambulance',this)"><span class="nav-icon">🚑</span><span>Ambulance</span></a>
+      <a href="#" id="own-nav-facilities" onclick="ownSection('facilities',this)"><span class="nav-icon">⚕️</span><span>Facilities</span></a>
+      <a href="#" id="own-nav-blood" onclick="ownSection('blood',this)"><span class="nav-icon">🩸</span><span>Blood Bank</span></a>
+    </nav>
+    <button class="sidebar-logout" id="ownerLogoutBtn">↪ Logout</button>
+  </aside>
+  <div class="dash-main">
+    <header class="dash-topbar" role="banner">
+      <div class="topbar-title">
+        <small>HOSPITAL MANAGEMENT</small>
+        <h1 id="ownerTopTitle">Owner Dashboard</h1>
+      </div>
+      <div class="topbar-profile">
+        <div class="topbar-avatar">🏥</div>
+        <div><strong id="ownerTopName">Owner</strong><small>Hospital Owner</small></div>
+      </div>
+    </header>
+    <div class="dash-content">
+
+      <!-- DASHBOARD OVERVIEW -->
+      <div id="own-sec-dashboard">
+        <div class="hospital-header">
+          <div class="hospital-header-icon">🏥</div>
+          <div class="hospital-header-info">
+            <small>YOUR HOSPITAL</small>
+            <h2 id="ownerHospitalName">My Hospital</h2>
+            <p id="ownerHospitalAddress">Hospital address will appear here.</p>
+          </div>
+          <button class="edit-btn" id="editHospitalBtn">✏ Edit Hospital</button>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-card-icon">👨‍⚕️</div><div class="stat-card-info"><small>TOTAL DOCTORS</small><strong id="statDoctors">0</strong></div></div>
+          <div class="stat-card"><div class="stat-card-icon">🛏️</div><div class="stat-card-info"><small>TOTAL BEDS</small><strong id="statBeds">0</strong></div></div>
+          <div class="stat-card"><div class="stat-card-icon">🚑</div><div class="stat-card-info"><small>AMBULANCES</small><strong id="statAmbulance">0</strong></div></div>
+          <div class="stat-card"><div class="stat-card-icon">🩸</div><div class="stat-card-info"><small>BLOOD BANK</small><strong id="statBlood">No</strong></div></div>
+        </div>
+        <div class="dash-section-head"><div><small>MANAGEMENT</small><h2>Manage Hospital</h2></div></div>
+        <div class="management-grid">
+          <a class="mgmt-card" onclick="ownSection('doctors',document.getElementById('own-nav-doctors'))"><div class="icon-box" style="width:44px;height:44px;">👨‍⚕️</div><div><h3>Doctors</h3><p>Add doctors, specialization, fee and schedule.</p></div><span class="mgmt-arrow">→</span></a>
+          <a class="mgmt-card" onclick="ownSection('beds',document.getElementById('own-nav-beds'))"><div class="icon-box" style="width:44px;height:44px;">🛏️</div><div><h3>Beds</h3><p>Manage total, available, ICU and emergency beds.</p></div><span class="mgmt-arrow">→</span></a>
+          <a class="mgmt-card" onclick="ownSection('ambulance',document.getElementById('own-nav-ambulance'))"><div class="icon-box" style="width:44px;height:44px;">🚑</div><div><h3>Ambulance</h3><p>Manage ambulance and emergency transport details.</p></div><span class="mgmt-arrow">→</span></a>
+          <a class="mgmt-card" onclick="ownSection('facilities',document.getElementById('own-nav-facilities'))"><div class="icon-box" style="width:44px;height:44px;">🧪</div><div><h3>Facilities</h3><p>Manage pharmacy, X-Ray, OT and other services.</p></div><span class="mgmt-arrow">→</span></a>
+          <a class="mgmt-card" onclick="ownSection('blood',document.getElementById('own-nav-blood'))"><div class="icon-box" style="width:44px;height:44px;">🩸</div><div><h3>Blood Bank</h3><p>Update blood bank availability and information.</p></div><span class="mgmt-arrow">→</span></a>
+          <a class="mgmt-card" onclick="ownSection('doctors',document.getElementById('own-nav-doctors'))"><div class="icon-box" style="width:44px;height:44px;">🚨</div><div><h3>Emergency Services</h3><p>Manage emergency service availability.</p></div><span class="mgmt-arrow">→</span></a>
+        </div>
+      </div>
+
+      <!-- DOCTORS SECTION -->
+      <div id="own-sec-doctors" style="display:none;">
+        <div class="dash-section-head">
+          <div><small>MEDICAL STAFF</small><h2>Doctor Management</h2></div>
+          <button class="add-btn" id="addDoctorBtn">+ Add Doctor</button>
+        </div>
+        <div class="doctor-list" id="doctorList"></div>
+        <div id="doctorEmpty" class="empty-state" style="display:none;">
+          <div class="empty-state-icon">👨‍⚕️</div>
+          <h3>No doctors added yet</h3>
+          <p>Add doctors with their complete visiting information.</p>
+          <button class="add-btn" id="addDoctorBtn2">Add First Doctor</button>
+        </div>
+      </div>
+
+      <!-- BEDS SECTION -->
+      <div id="own-sec-beds" style="display:none;">
+        <div class="dash-section-head"><div><small>BED MANAGEMENT</small><h2>Bed Availability</h2></div></div>
+        <div class="data-card">
+          <div class="bed-form">
+            <div class="bed-input-card"><div class="bed-input-icon">🛏️</div><div><label>Total Beds</label><p>Total beds in hospital</p></div><input type="number" id="totalBeds" min="0" placeholder="0"></div>
+            <div class="bed-input-card"><div class="bed-input-icon">🟢</div><div><label>Available Beds</label><p>Currently available</p></div><input type="number" id="availableBeds" min="0" placeholder="0"></div>
+            <div class="bed-input-card"><div class="bed-input-icon">❤️</div><div><label>ICU Beds</label><p>Total ICU beds</p></div><input type="number" id="icuBeds" min="0" placeholder="0"></div>
+            <div class="bed-input-card"><div class="bed-input-icon">🚨</div><div><label>Emergency Beds</label><p>Emergency reserved</p></div><input type="number" id="emergencyBeds" min="0" placeholder="0"></div>
+          </div>
+          <button class="save-bed-btn" id="saveBedBtn">💾 Save Bed Information</button>
+          <div class="bed-summary" id="bedSummary">
+            <div class="bed-sum-card"><small>TOTAL</small><strong id="sumTotal">0</strong></div>
+            <div class="bed-sum-card"><small>AVAILABLE</small><strong id="sumAvail">0</strong></div>
+            <div class="bed-sum-card"><small>ICU</small><strong id="sumICU">0</strong></div>
+            <div class="bed-sum-card"><small>EMERGENCY</small><strong id="sumEmg">0</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AMBULANCE SECTION -->
+      <div id="own-sec-ambulance" style="display:none;">
+        <div class="dash-section-head">
+          <div><small>TRANSPORT SERVICE</small><h2>Ambulance Management</h2></div>
+          <button class="add-btn" id="addAmbulanceBtn">+ Add Ambulance</button>
+        </div>
+        <div class="ambulance-list" id="ambulanceList"></div>
+        <div id="ambulanceEmpty" class="empty-state" style="display:none;">
+          <div class="empty-state-icon">🚑</div>
+          <h3>No ambulances added</h3>
+          <p>Add ambulance details so patients can find your emergency transport service.</p>
+          <button class="add-btn" id="addAmbulanceBtn2">Add First Ambulance</button>
+        </div>
+      </div>
+
+      <!-- FACILITIES SECTION -->
+      <div id="own-sec-facilities" style="display:none;">
+        <div class="dash-section-head"><div><small>HOSPITAL SERVICES</small><h2>Facilities Management</h2></div></div>
+        <div class="data-card">
+          <div class="facility-grid" id="facilityGrid">
+            <!-- Rendered by JS -->
+          </div>
+          <button class="save-facility-btn" id="saveFacilitiesBtn">💾 Save Facilities</button>
+        </div>
+      </div>
+
+      <!-- BLOOD BANK SECTION -->
+      <div id="own-sec-blood" style="display:none;">
+        <div class="dash-section-head"><div><small>BLOOD SERVICES</small><h2>Blood Bank</h2></div></div>
+        <div class="data-card">
+          <div class="blood-box">
+            <div class="blood-icon">🩸</div>
+            <div class="blood-info">
+              <h3>Blood Bank Availability</h3>
+              <p>Update whether your hospital has a blood-bank facility.</p>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="bloodBankToggle">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- DOCTOR MODAL (Owner) -->
+<div id="doctorModal" class="modal">
+  <div class="modal-card">
+    <button class="modal-close" id="closeDoctorModal">×</button>
+    <span class="modal-chip">MEDICAL STAFF</span>
+    <h2 id="doctorModalTitle">Add Doctor</h2>
+    <div class="form-group"><label for="docName">Doctor Name *</label><input type="text" id="docName" placeholder="Dr. John Doe"></div>
+    <div class="form-group"><label for="docSpec">Specialization *</label><input type="text" id="docSpec" placeholder="Cardiologist"></div>
+    <div class="form-group"><label for="docQual">Qualification</label><input type="text" id="docQual" placeholder="MBBS, MD"></div>
+    <div class="form-grid">
+      <div class="form-group"><label for="docExp">Experience (Years)</label><input type="number" id="docExp" placeholder="0"></div>
+      <div class="form-group"><label for="docFee">Consultation Fee (₹) *</label><input type="number" id="docFee" placeholder="500"></div>
+    </div>
+    <div class="form-group">
+      <label>Visiting Days *</label>
+      <div class="days-wrap">
+        <label><input type="checkbox" class="day" value="Monday"><span>Mon</span></label>
+        <label><input type="checkbox" class="day" value="Tuesday"><span>Tue</span></label>
+        <label><input type="checkbox" class="day" value="Wednesday"><span>Wed</span></label>
+        <label><input type="checkbox" class="day" value="Thursday"><span>Thu</span></label>
+        <label><input type="checkbox" class="day" value="Friday"><span>Fri</span></label>
+        <label><input type="checkbox" class="day" value="Saturday"><span>Sat</span></label>
+        <label><input type="checkbox" class="day" value="Sunday"><span>Sun</span></label>
+      </div>
+    </div>
+    <div class="time-row">
+      <div class="form-group"><label for="docStart">Start Time *</label><input type="time" id="docStart"></div>
+      <div class="form-group"><label for="docEnd">End Time *</label><input type="time" id="docEnd"></div>
+    </div>
+    <button class="modal-save-btn" id="saveDoctorBtn">Save Doctor</button>
+  </div>
+</div>
+
+<!-- AMBULANCE MODAL (Owner) -->
+<div id="ambulanceModal" class="modal">
+  <div class="modal-card">
+    <button class="modal-close" id="closeAmbulanceModal">×</button>
+    <span class="modal-chip">TRANSPORT SERVICE</span>
+    <h2 id="ambulanceModalTitle">Add Ambulance</h2>
+    <div class="form-group"><label for="ambNumber">Ambulance Number *</label><input type="text" id="ambNumber" placeholder="WB 01 AB 1234"></div>
+    <div class="form-group">
+      <label for="ambType">Ambulance Type *</label>
+      <select id="ambType">
+        <option value="">Select Type</option>
+        <option value="Basic Ambulance">Basic Ambulance</option>
+        <option value="Advanced Life Support">Advanced Life Support</option>
+        <option value="ICU Ambulance">ICU Ambulance</option>
+        <option value="Patient Transport">Patient Transport</option>
+      </select>
+    </div>
+    <div class="form-grid">
+      <div class="form-group"><label for="driverName">Driver Name</label><input type="text" id="driverName" placeholder="Driver Name"></div>
+      <div class="form-group"><label for="driverPhone">Driver Phone</label><input type="tel" id="driverPhone" placeholder="10 digit mobile"></div>
+    </div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="ambEmergency">Emergency Ambulance</label>
+        <select id="ambEmergency"><option value="No">No</option><option value="Yes">Yes</option></select>
+      </div>
+      <div class="form-group">
+        <label for="ambAvail">Availability</label>
+        <select id="ambAvail"><option value="Available">Available</option><option value="On Duty">On Duty</option><option value="Under Maintenance">Under Maintenance</option></select>
+      </div>
+    </div>
+    <button class="modal-save-btn" id="saveAmbulanceBtn">Save Ambulance</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

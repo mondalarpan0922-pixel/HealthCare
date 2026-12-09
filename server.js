@@ -12,8 +12,10 @@ const appointmentRoutes = require('./routes/appointmentRoutes');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Connect to MongoDB
-connectDB();
+// Connect to MongoDB when running directly (serverless handler awaits connectDB per cold start)
+if (require.main === module) {
+  connectDB();
+}
 
 // Global Middleware
 app.use(cors());
@@ -56,11 +58,13 @@ app.use((err, req, res, next) => {
   });
 });
 
-// Start Server
-const server = app.listen(PORT, () => {
-  console.log(`🚀 Health Care server running at http://localhost:${PORT}`);
-  console.log(`🌐 Frontend accessible at: http://localhost:${PORT}`);
-  console.log(`📡 API Endpoints available at: http://localhost:${PORT}/api/`);
-});
+// Start Server only when run directly (not when imported by Netlify Functions)
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`🚀 Health Care server running at http://localhost:${PORT}`);
+    console.log(`🌐 Frontend accessible at: http://localhost:${PORT}`);
+    console.log(`📡 API Endpoints available at: http://localhost:${PORT}/api/`);
+  });
+}
 
 module.exports = app;

@@ -342,12 +342,12 @@ function initOrUpdateMap(hospitals, centerLat, centerLng) {
         var marker = L.marker([hLat, hLng]).addTo(mapInstance);
         marker.bindPopup(
           '<strong>🏥 ' +
-            h.name +
-            '</strong><br>' +
-            h.address +
-            '<br><span style="color:#09a3a3;font-weight:bold;">' +
-            dist +
-            '</span>'
+          h.name +
+          '</strong><br>' +
+          h.address +
+          '<br><span style="color:#09a3a3;font-weight:bold;">' +
+          dist +
+          '</span>'
         );
         mapMarkers.push(marker);
       }
@@ -610,7 +610,7 @@ function initPatientDashboard() {
   if (cachedCoords) {
     try {
       userLocation = JSON.parse(cachedCoords);
-    } catch (e) {}
+    } catch (e) { }
   }
 
   if (userLocation) {
@@ -1050,8 +1050,8 @@ async function renderAppointments() {
       '</div>' +
       (!isCancelled
         ? '<button class="sec-btn cancel-btn" data-id="' +
-          a._id +
-          '" style="margin-left:12px;color:var(--red);border-color:rgba(255,92,92,0.3);">Cancel</button>'
+        a._id +
+        '" style="margin-left:12px;color:var(--red);border-color:rgba(255,92,92,0.3);">Cancel</button>'
         : '');
 
     var cancelBtn = card.querySelector('.cancel-btn');

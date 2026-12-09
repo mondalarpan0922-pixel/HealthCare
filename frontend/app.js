@@ -712,7 +712,6 @@ async function fetchNearbyHospitals() {
 
   if (res.ok && res.data.success && res.data.data.length > 0) {
     currentHospitals = res.data.data;
-    renderHospitals(currentHospitals);
     initOrUpdateMap(currentHospitals, userLocation.lat, userLocation.lng);
   } else {
     // If no nearby results or database fresh, try general query or fallback
@@ -741,8 +740,6 @@ async function fetchAllHospitals() {
     currentHospitals = FALLBACK_HOSPITALS;
   }
 
-  renderHospitals(currentHospitals);
-
   var centerLat = userLocation ? userLocation.lat : 22.5726;
   var centerLng = userLocation ? userLocation.lng : 88.3639;
   initOrUpdateMap(currentHospitals, centerLat, centerLng);
@@ -754,71 +751,6 @@ function handleHospitalFilter() {
   } else {
     fetchAllHospitals();
   }
-}
-
-function renderHospitals(data) {
-  var grid = document.getElementById('hospitalGrid');
-  var empty = document.getElementById('noHospital');
-  var countEl = document.getElementById('hospitalCount');
-  if (!grid) return;
-  grid.innerHTML = '';
-
-  if (countEl) countEl.textContent = data.length + ' Hospital' + (data.length !== 1 ? 's' : '');
-
-  if (data.length === 0) {
-    if (empty) empty.style.display = 'block';
-    return;
-  }
-  if (empty) empty.style.display = 'none';
-
-  data.forEach(function (h) {
-    var facilities = h.facilities || [];
-    var tags = facilities
-      .slice(0, 3)
-      .map(function (f) {
-        return '<span class="hosp-tag">' + (FACILITY_LABELS[f] || f) + '</span>';
-      })
-      .join('');
-
-    var distanceDisplay =
-      h.distanceKm !== undefined
-        ? '<span>📏 ' + h.distanceKm + ' km away</span>'
-        : '<span>📍 ' + (h.city || 'Kolkata') + '</span>';
-
-    var docCount = (h.doctors || []).length;
-    var bedCount = h.beds ? h.beds.total || h.beds.available || 50 : 50;
-
-    var card = document.createElement('article');
-    card.className = 'hosp-card';
-    card.innerHTML =
-      '<div class="hosp-img">🏥</div>' +
-      '<div class="hosp-status">● Open 24/7</div>' +
-      '<h3>' +
-      h.name +
-      '</h3>' +
-      '<p class="hosp-addr">📍 ' +
-      h.address +
-      '</p>' +
-      '<div class="hosp-meta"><span>👨‍⚕️ ' +
-      docCount +
-      ' Doctors</span><span>🛏️ ' +
-      bedCount +
-      ' Beds</span>' +
-      distanceDisplay +
-      '</div>' +
-      '<div class="hosp-tags">' +
-      tags +
-      '</div>' +
-      '<button class="hosp-view-btn" data-id="' +
-      (h._id || h.id) +
-      '">View Hospital & Book</button>';
-
-    card.querySelector('.hosp-view-btn').addEventListener('click', function () {
-      openHospitalModal(h._id || h.id);
-    });
-
-    grid.appendChild(card);
-  });
 }
 
 // HOSPITAL DETAIL MODAL

@@ -626,7 +626,6 @@ function patSection(name, el) {
 
   if (name === 'appointments') renderAppointments();
   if (name === 'profile') renderPatientProfile();
-  if (name === 'emergency') renderEmergencyHospitals();
   if (name === 'overview' || name === 'hospitals') {
     if (userLocation) fetchNearbyHospitals();
     else fetchAllHospitals();
@@ -819,38 +818,6 @@ function renderHospitals(data) {
     });
 
     grid.appendChild(card);
-  });
-}
-
-function renderEmergencyHospitals() {
-  var emgGrid = document.getElementById('emergencyHospitalGrid');
-  if (!emgGrid) return;
-  var emgH = currentHospitals.filter(function (h) {
-    return (h.facilities || []).includes('emergency') || h.emergencySupport;
-  });
-  emgGrid.innerHTML = '';
-  emgH.forEach(function (h) {
-    var card = document.createElement('article');
-    card.className = 'hosp-card';
-    card.innerHTML =
-      '<div class="hosp-img" style="color:var(--red);">🚨</div>' +
-      '<div class="hosp-status" style="color:var(--red);border-color:rgba(255,92,92,0.3);background:rgba(255,92,92,0.08);">● 24/7 Emergency Active</div>' +
-      '<h3>' +
-      h.name +
-      '</h3>' +
-      '<p class="hosp-addr">📍 ' +
-      h.address +
-      '</p>' +
-      '<p style="font-size:12px;color:var(--teal);margin-bottom:12px;">📞 ' +
-      (h.contactPhone || '108 / 112') +
-      '</p>' +
-      '<button class="hosp-view-btn" data-id="' +
-      (h._id || h.id) +
-      '">Emergency Details</button>';
-    card.querySelector('.hosp-view-btn').addEventListener('click', function () {
-      openHospitalModal(h._id || h.id);
-    });
-    emgGrid.appendChild(card);
   });
 }
 

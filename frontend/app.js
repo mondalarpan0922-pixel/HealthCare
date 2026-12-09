@@ -162,9 +162,49 @@ function toggleEye(inputId, eyeId) {
 }
 
 /* ================================================================
+   MOBILE NAV & SIDEBAR DRAWER HELPERS
+================================================================ */
+function toggleMobileNav() {
+  var nav = document.getElementById('landingNavbar');
+  var btn = document.getElementById('navToggle');
+  if (!nav) return;
+  var isOpen = nav.classList.toggle('nav-open');
+  if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+}
+
+function closeMobileNav() {
+  var nav = document.getElementById('landingNavbar');
+  var btn = document.getElementById('navToggle');
+  if (nav) nav.classList.remove('nav-open');
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+
+function toggleDashSidebar(viewId) {
+  var view = document.getElementById(viewId);
+  if (!view) return;
+  view.classList.toggle('sidebar-open');
+}
+
+function closeDashSidebar() {
+  document.querySelectorAll('.dash-view.sidebar-open').forEach(function (v) {
+    v.classList.remove('sidebar-open');
+  });
+}
+
+window.addEventListener('resize', debounce(function () {
+  if (window.innerWidth > 768) closeMobileNav();
+  if (window.innerWidth > 900) closeDashSidebar();
+  if (mapInstance && typeof mapInstance.invalidateSize === 'function') {
+    mapInstance.invalidateSize();
+  }
+}, 150));
+
+/* ================================================================
    SPA ROUTER
 ================================================================ */
 function showView(name) {
+  closeMobileNav();
+  closeDashSidebar();
   document.querySelectorAll('.view').forEach(function (v) {
     v.classList.remove('active');
   });
@@ -571,6 +611,7 @@ var selectedHospital = null;
 var selectedDoctor = null;
 
 function patSection(name, el) {
+  closeDashSidebar();
   ['overview', 'appointments', 'emergency', 'profile'].forEach(function (s) {
     var sec = document.getElementById('pat-sec-' + s);
     if (sec) sec.style.display = 'none';
@@ -1091,6 +1132,7 @@ var ownerHospitalData = null;
 var editDoctorId = null;
 
 function ownSection(name, el) {
+  closeDashSidebar();
   ['dashboard', 'doctors', 'beds', 'ambulance', 'facilities', 'blood'].forEach(function (s) {
     var sec = document.getElementById('own-sec-' + s);
     if (sec) sec.style.display = 'none';

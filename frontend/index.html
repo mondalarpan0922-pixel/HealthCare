@@ -30,13 +30,14 @@
 ================================================================ -->
 <div id="view-home" class="view active">
 
-  <header class="navbar" role="banner">
-    <a class="logo" onclick="showView('home')" id="nav-home-logo">Health<span>Care</span></a>
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="#services-section">Services</a>
-      <a href="#about-section">About</a>
-      <a href="#" class="btn-outline" onclick="showView('login'); return false;" id="nav-login-btn">Login</a>
-      <a href="#" class="btn-solid" onclick="showView('register'); return false;" id="nav-register-btn">Register</a>
+  <header class="navbar" id="landingNavbar" role="banner">
+    <a class="logo" onclick="showView('home'); closeMobileNav();" id="nav-home-logo">Health<span>Care</span></a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" onclick="toggleMobileNav()">☰</button>
+    <nav class="nav-links" id="landingNavLinks" aria-label="Main navigation">
+      <a href="#services-section" onclick="closeMobileNav()">Services</a>
+      <a href="#about-section" onclick="closeMobileNav()">About</a>
+      <a href="#" class="btn-outline" onclick="closeMobileNav(); showView('login'); return false;" id="nav-login-btn">Login</a>
+      <a href="#" class="btn-solid" onclick="closeMobileNav(); showView('register'); return false;" id="nav-register-btn">Register</a>
     </nav>
   </header>
 
@@ -245,9 +246,15 @@
      VIEW: PATIENT DASHBOARD
 ================================================================ -->
 <div id="view-patient" class="view dash-view">
+  <div class="sidebar-backdrop" onclick="closeDashSidebar()"></div>
   <aside class="sidebar" role="navigation" aria-label="Patient navigation">
-    <div class="sidebar-logo">Health<span>Care</span></div>
-    <div class="sidebar-role">PATIENT</div>
+    <div class="sidebar-head">
+      <div>
+        <div class="sidebar-logo">Health<span>Care</span></div>
+        <div class="sidebar-role">PATIENT</div>
+      </div>
+      <button class="sidebar-close" type="button" aria-label="Close menu" onclick="closeDashSidebar()">×</button>
+    </div>
     <nav class="sidebar-nav">
       <a href="#" class="active" id="pat-nav-overview" onclick="patSection('overview',this)"><span class="nav-icon">🏠</span><span>Dashboard</span></a>
       <a href="#" id="pat-nav-hospitals" onclick="patSection('hospitals',this)"><span class="nav-icon">🏥</span><span>Hospitals</span></a>
@@ -260,9 +267,12 @@
   </aside>
   <div class="dash-main">
     <header class="dash-topbar" role="banner">
-      <div class="topbar-title">
-        <small>PATIENT DASHBOARD</small>
-        <h1>Hello, <span id="patientName">Patient</span> 👋</h1>
+      <div class="topbar-left">
+        <button class="dash-menu-btn" type="button" aria-label="Open navigation menu" onclick="toggleDashSidebar('view-patient')">☰</button>
+        <div class="topbar-title">
+          <small>PATIENT DASHBOARD</small>
+          <h1>Hello, <span id="patientName">Patient</span> 👋</h1>
+        </div>
       </div>
       <div class="topbar-profile">
         <div class="topbar-avatar">👤</div>
@@ -400,9 +410,15 @@
      VIEW: OWNER DASHBOARD
 ================================================================ -->
 <div id="view-owner" class="view dash-view">
+  <div class="sidebar-backdrop" onclick="closeDashSidebar()"></div>
   <aside class="sidebar" role="navigation" aria-label="Owner navigation">
-    <div class="sidebar-logo">Health<span>Care</span></div>
-    <div class="sidebar-role">HOSPITAL OWNER</div>
+    <div class="sidebar-head">
+      <div>
+        <div class="sidebar-logo">Health<span>Care</span></div>
+        <div class="sidebar-role">HOSPITAL OWNER</div>
+      </div>
+      <button class="sidebar-close" type="button" aria-label="Close menu" onclick="closeDashSidebar()">×</button>
+    </div>
     <nav class="sidebar-nav">
       <a href="#" class="active" id="own-nav-dashboard" onclick="ownSection('dashboard',this)"><span class="nav-icon">📊</span><span>Dashboard</span></a>
       <a href="#" id="own-nav-doctors" onclick="ownSection('doctors',this)"><span class="nav-icon">👨‍⚕️</span><span>Doctors</span></a>
@@ -415,9 +431,12 @@
   </aside>
   <div class="dash-main">
     <header class="dash-topbar" role="banner">
-      <div class="topbar-title">
-        <small>HOSPITAL MANAGEMENT</small>
-        <h1 id="ownerTopTitle">Owner Dashboard</h1>
+      <div class="topbar-left">
+        <button class="dash-menu-btn" type="button" aria-label="Open navigation menu" onclick="toggleDashSidebar('view-owner')">☰</button>
+        <div class="topbar-title">
+          <small>HOSPITAL MANAGEMENT</small>
+          <h1 id="ownerTopTitle">Owner Dashboard</h1>
+        </div>
       </div>
       <div class="topbar-profile">
         <div class="topbar-avatar">🏥</div>
